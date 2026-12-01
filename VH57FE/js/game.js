@@ -40,6 +40,7 @@ let go_text=$('<p id="gameover">Game over</p>')
 let add_score_button=$('<button id="add_to_lb" style="top: 350px" onclick=add_to_leaderboard()>Add to leader board</button>')
 let name_input=$('<input type="text" required maxlength="10" placeholder="type your name" id="name_in">');
 let go=false;
+const LS_PREFIX="sobics_";
 let wall_pct=0.99;
 let dyn_time_pct=0.96;
 let audio_go=new Audio("VH57FE/audio/7sec.mp3");
@@ -87,12 +88,12 @@ function show_leaderboard(){
 }
 
 function get_scores(){
-    let keys=Object.keys(localStorage);
+    let keys=Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX));
     let scores=[];
     for(let i=0;i<keys.length;i++){
         let next=localStorage.getItem(keys[i]).split(";");
         scores.push({
-            date: keys[i],
+            date: keys[i].slice(LS_PREFIX.length),
             name: next[0],
             score: next[1]
         });
@@ -479,7 +480,7 @@ function game_over(){
 function add_to_leaderboard(){
     let name=$('#name_in').val();
     let value=""+name+";"+score;
-    let key=Date.now().toString();
+    let key=LS_PREFIX+Date.now().toString();
     localStorage.setItem(key, value);
     location.reload()
     alert('Score added!')
