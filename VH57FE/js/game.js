@@ -136,7 +136,7 @@ function play(){
     cont_height=parseInt(container.css('height'));
     brick_width=ga_width/column_number;
     brick_height=cont_height/13;
-    grogu=$('<img src="/VH57FE/img/groguu.png" id="grogu">');
+    grogu=$('<img src="VH57FE/img/groguu.png" id="grogu">');
     grogu.on('load', function(){
         init_grogu();
     });
