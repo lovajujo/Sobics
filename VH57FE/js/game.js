@@ -42,12 +42,12 @@ let name_input=$('<input type="text" required maxlength="10" placeholder="type y
 let go=false;
 let wall_pct=0.99;
 let dyn_time_pct=0.96;
-let audio_go=new Audio("../VH57FE/audio/7sec.mp3");
-let audio_levelup=new Audio("../VH57FE/audio/bonus.mp3");
-let audio_put_brick=new Audio("../VH57FE/audio/put.mp3");
-let audio_remove_brick=new Audio("../VH57FE/audio/remove.mp3");
-let audio_play=new Audio("../VH57FE/audio/theme_long.mp3");
-let audio_start=new Audio("../VH57FE/audio/starts.mp3");
+let audio_go=new Audio("VH57FE/audio/7sec.mp3");
+let audio_levelup=new Audio("VH57FE/audio/bonus.mp3");
+let audio_put_brick=new Audio("VH57FE/audio/put.mp3");
+let audio_remove_brick=new Audio("VH57FE/audio/remove.mp3");
+let audio_play=new Audio("VH57FE/audio/theme_long.mp3");
+let audio_start=new Audio("VH57FE/audio/starts.mp3");
 
 $(document).ready(function () {
     game_area=$("#game_area");
